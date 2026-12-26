@@ -22,19 +22,25 @@ function Sale() {
     const selectedCategory = categories.find((category) => String(category.id) === categoryId)
         || categories.find((category) => category.subcategories?.some((subcategory) => String(subcategory.id) === subcategoryId))
         || null
+    const selectedSubcategory = selectedCategory?.subcategories?.find(
+        (subcategory) => String(subcategory.id) === subcategoryId
+    )
     const categoryName = selectedCategory?.name
+    const subcategoryName = selectedSubcategory?.name
     const heading = isOfferPage
         ? 'Special Offers'
         : isNewArrivals
             ? 'New Arrivals'
-            : categoryName
-                ? `${categoryName} Collection`
-                : 'Collections'
+            : subcategoryName || categoryName || 'Products'
     const description = isOfferPage
         ? 'Discover selected pieces for your home at special prices.'
         : isNewArrivals
             ? 'Explore the latest additions to our collections.'
-            : 'Explore sanitaryware, electrical products and other items in our current catalogue.'
+            : subcategoryName
+                ? `Browse products in ${subcategoryName}.`
+                : categoryName
+                    ? `Browse all products in ${categoryName}.`
+                    : 'Explore sanitaryware, electrical products and other items in our catalogue.'
 
     const filter = { ...Object.fromEntries(searchParams.entries()), page, page_size: pageSize }
     const { data, isLoading, error } = Product_Query(filter)

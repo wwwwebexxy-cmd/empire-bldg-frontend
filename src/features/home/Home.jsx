@@ -26,11 +26,15 @@ function Home() {
     const { hash } = useLocation();
 
     useEffect(() => {
-        if (hash === "#contact") {
-            window.requestAnimationFrame(() => {
-                document.getElementById("contact")?.scrollIntoView({ behavior: "auto", block: "start" });
-            });
-        }
+        const targetId = hash === "#contact"
+            ? "contact"
+            : hash === "#shop-by-category"
+                ? "shop-by-category"
+                : null;
+        if (!targetId) return;
+        window.requestAnimationFrame(() => {
+            document.getElementById(targetId)?.scrollIntoView({ behavior: "auto", block: "start" });
+        });
     }, [hash]);
 
     const shopByBrand = asArray(homepageData.shop_by_brand);

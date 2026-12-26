@@ -73,7 +73,7 @@ function EasyTimeHero({ banners = [] }) {
                 {activeSlide.title && <h1 id="easytime-hero-title">{activeSlide.title}</h1>}
                 {activeSlide.description && <p>{activeSlide.description}</p>}
                 {activeSlide.button_text && <div className="easytime-hero-actions">
-                        <Link className="easytime-button easytime-button--primary" to="/#shop-by-collection">
+                        <Link className="easytime-button easytime-button--primary" to="/#shop-by-category">
                         {activeSlide.button_text} <FaArrowRight aria-hidden="true" />
                     </Link>
                 </div>}

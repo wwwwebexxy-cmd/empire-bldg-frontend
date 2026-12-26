@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { FaStar } from "react-icons/fa";
 import { FiCheckCircle, FiClock, FiLayers, FiMapPin, FiShield } from "react-icons/fi";
 import sanitarywareShowcase from "../../assets/empire/sanitaryware-showcase.webp";
 import bathroomInterior from "../../assets/empire/bathroom-interior.webp";
@@ -74,13 +75,13 @@ export function VisionMissionSection() {
                 <h2 id="ebm-vision-mission-title">Built around quality and trust.</h2>
             </div>
             <article className="ebm-purpose-card">
-                <span className="ebm-purpose-icon" aria-hidden="true">✷</span>
+                <span className="ebm-purpose-icon" aria-hidden="true"><FaStar /></span>
                 <div><span className="ebm-eyebrow">OUR VISION</span><h3>Become a trusted leader.</h3>
                     <p>To become a trusted leader in supplying quality sanitaryware products and coating solutions in the building materials industry.</p>
                 </div>
             </article>
             <article className="ebm-purpose-card">
-                <span className="ebm-purpose-icon" aria-hidden="true">✷</span>
+                <span className="ebm-purpose-icon" aria-hidden="true"><FaStar /></span>
                 <div><span className="ebm-eyebrow">OUR MISSION</span><h3>Deliver dependable solutions.</h3>
                     <p>To deliver reliable products and professional services while maintaining high standards of quality and customer satisfaction.</p>
                 </div>
