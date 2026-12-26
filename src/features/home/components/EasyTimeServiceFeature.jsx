@@ -34,7 +34,7 @@ function EasyTimeServiceFeature() {
                     <ul className="easytime-service-feature__list">
                         {services.map(({ title, detail }) => (
                             <li key={title}>
-                                <span className="easytime-service-feature__mark" aria-hidden="true">✦</span>
+                                <span className="easytime-service-feature__mark" aria-hidden="true"></span>
                                 <span>
                                     <strong>{title}</strong>
                                     <small>{detail}</small>

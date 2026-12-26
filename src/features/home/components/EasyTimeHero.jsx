@@ -69,7 +69,7 @@ function EasyTimeHero({ banners = [] }) {
             </div>
 
             <div className="easytime-hero-copy" key={activeSlide.id ?? currentIndex}>
-                {activeSlide.subtitle && <span className="easytime-eyebrow"><i aria-hidden="true">✦</i> {activeSlide.subtitle}</span>}
+                {activeSlide.subtitle && <span className="easytime-eyebrow"><i aria-hidden="true"></i> {activeSlide.subtitle}</span>}
                 {activeSlide.title && <h1 id="easytime-hero-title">{activeSlide.title}</h1>}
                 {activeSlide.description && <p>{activeSlide.description}</p>}
                 {activeSlide.button_text && <div className="easytime-hero-actions">
