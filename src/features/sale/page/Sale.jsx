@@ -4,7 +4,6 @@ import Product_card from '../components/Product_card'
 import Product_Query from '../queries/Product_Query'
 import { useSearchParams } from 'react-router-dom'
 import ShopBy_categoryQuery from '../../shop_by_category/queries/ShopBy_categoryQuery'
-import { SHOP_CATEGORIES } from '../../../config/easyTime'
 
 function Sale() {
     const { data: rawCategories } = ShopBy_categoryQuery()
@@ -14,17 +13,16 @@ function Sale() {
     )
     const [searchParams, setSearchParams] = useSearchParams()
     const page = Number(searchParams.get('page') || 1)
-    const pageSize = Number(searchParams.get('page_size') || 14)
     const categoryId = searchParams.get('category') || ''
     const subcategoryId = searchParams.get('subcategory') || ''
     const searchTerm = searchParams.get('search') || ''
     const isOfferPage = searchParams.get('offer') === 'true'
     const isNewArrivals = searchParams.get('sort') === 'new'
+    const pageSize = Number(searchParams.get('page_size') || (isNewArrivals ? 10 : 14))
     const selectedCategory = categories.find((category) => String(category.id) === categoryId)
         || categories.find((category) => category.subcategories?.some((subcategory) => String(subcategory.id) === subcategoryId))
         || null
-    const selectedShopCategory = SHOP_CATEGORIES.find((category) => category.search === searchTerm)
-    const categoryName = selectedCategory?.name || selectedShopCategory?.name
+    const categoryName = selectedCategory?.name
     const heading = isOfferPage
         ? 'Special Offers'
         : isNewArrivals
@@ -36,7 +34,7 @@ function Sale() {
         ? 'Discover selected pieces for your home at special prices.'
         : isNewArrivals
             ? 'Explore the latest additions to our collections.'
-            : selectedShopCategory?.description || 'Explore curtains, blinds, fabrics, carpets, upholstery and more for your space.'
+            : 'Explore sanitaryware, electrical products and other items in our current catalogue.'
 
     const filter = { ...Object.fromEntries(searchParams.entries()), page, page_size: pageSize }
     const { data, isLoading, error } = Product_Query(filter)

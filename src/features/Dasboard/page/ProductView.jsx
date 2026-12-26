@@ -166,7 +166,7 @@ export default function ProductView() {
                         <div className="product-view-variant-head">
                             <div>
                                 <strong>{colorLabel !== EMPTY_VALUE ? colorLabel : `Variant ${index + 1}`}</strong>
-                                <span>{variant.price_type === "multiple" ? "Multiple price" : <>Single price · {money(variant.price)} · Stock {variant.stock ?? 0}</>}</span>
+                                <span>{variant.price_type === "multiple" ? "Multiple price" : <>Single price · {variant.price ? money(variant.price) : "Price on request"} · Stock {variant.stock ?? 0}</>}</span>
                                 {variant.sku && <small>SKU: {variant.sku}</small>}
                             </div>
                             {primary?.image && <img src={getImageUrl(primary.image)} alt={colorLabel} onError={(event) => { event.currentTarget.src = defaultImage; }} />}

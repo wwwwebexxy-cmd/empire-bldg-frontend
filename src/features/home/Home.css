@@ -28,7 +28,7 @@
 .hero_section {
     width: 100%;
     min-height: 90vh;
-    background: #FCF7F0;
+    background: #F3F1EB;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -55,7 +55,7 @@
 .hero_quote h1 {
     font-size: 4rem;
     line-height: 1.1;
-    color: #7b0d32;
+    color: #0A2235;
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 700;
     margin-bottom: 30px;
@@ -70,7 +70,7 @@
 
 .hero_quote p {
     font-size: 18px;
-    color: #3B2115;
+    color: #0A2235;
     line-height: 1.8;
     margin-bottom: 40px;
 }
@@ -83,7 +83,7 @@
     align-items: center;
     gap: 10px;
     text-decoration: none;
-    background: #7B3515;
+    background: #A94204;
     color: #FFFFFF;
     padding: 16px 35px;
     border-radius: 8px;
@@ -93,7 +93,7 @@
 
 
 .hero_btn:hover {
-    background: #64001f;
+    background: #071829;
 }
 
 
@@ -113,7 +113,7 @@
     object-fit: cover;
     object-position: center top;
     border-radius: 60px;
-    box-shadow: 0 20px 40px rgba(120, 0, 40, 0.12);
+    box-shadow: 0 20px 40px rgba(10, 34, 53, 0.12);
 }
 
 
@@ -267,7 +267,7 @@
     width: 100%;
     min-width: 0;
     overflow: hidden;
-    background: var(--background, #FCF7F0);
+    background: var(--background, #F3F1EB);
 }
 
 .homepage-category-section,
@@ -297,14 +297,14 @@
 
 .homepage-section-heading h2 {
     margin: 0;
-    color: #3B2115;
+    color: #0A2235;
     font: 600 clamp(1.8rem, 3vw, 3.1rem) / 1.1 "Playfair Display", Georgia, serif;
     overflow-wrap: anywhere;
 }
 
 .homepage-section-eyebrow {
     margin: 0 0 8px;
-    color: #7B3515;
+    color: #A94204;
     font-size: .72rem;
     font-weight: 700;
     letter-spacing: .16em;
@@ -320,7 +320,7 @@
     padding: 0 17px;
     border: 1px solid #d4dfda;
     border-radius: 999px;
-    color: #3B2115;
+    color: #0A2235;
     font-size: .78rem;
     font-weight: 700;
     letter-spacing: .08em;
@@ -331,8 +331,8 @@
 
 .homepage-view-all:hover,
 .homepage-view-all:focus-visible {
-    border-color: #3B2115;
-    background: #3B2115;
+    border-color: #0A2235;
+    background: #0A2235;
     color: #fff;
 }
 
@@ -712,14 +712,14 @@
     min-width: 0;
     min-height: 150px;
     padding: 24px;
-    border-top: 2px solid #A64F1C;
+    border-top: 2px solid #B94B05;
     background: #fff;
     text-align: center;
 }
 
 .homepage-benefit h3 {
     margin: 0 0 8px;
-    color: #3B2115;
+    color: #0A2235;
     font-size: 1rem;
     overflow-wrap: anywhere;
 }
@@ -740,7 +740,7 @@
     margin-bottom: 15px;
     border-radius: 50%;
     background: #fff4df;
-    color: #7B3515;
+    color: #A94204;
     font-size: 1.15rem;
 }
 
@@ -762,7 +762,7 @@
 
 .homepage-state h1 {
     margin: 0;
-    color: #3B2115;
+    color: #0A2235;
     font: 600 clamp(1.8rem, 4vw, 3rem) / 1.1 "Playfair Display", Georgia, serif;
 }
 
@@ -776,7 +776,7 @@
     padding: 0 20px;
     border: 0;
     border-radius: 999px;
-    background: #3B2115;
+    background: #0A2235;
     color: #fff;
     cursor: pointer;
     font-weight: 700;
@@ -943,7 +943,7 @@
     padding: 30px 6%;
     overflow: hidden;
     margin-top: 0;
-    background: #3B2115;
+    background: #0A2235;
     color: #fff;
 }
 
@@ -988,9 +988,9 @@
 ========================= */
 
 .speciality_icon {
-    color: #A64F1C;
+    color: #B94B05;
     font-size: 24px;
-    background: rgba(166, 79, 28, 0.1);
+    background: rgba(185, 75, 5, 0.1);
     width: 48px;
     height: 48px;
     display: flex;
@@ -1142,7 +1142,7 @@
     font-size: 0.85rem;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #A64F1C;
+    color: #B94B05;
     margin-bottom: 15px;
     display: block;
     font-weight: 600;
@@ -1215,7 +1215,7 @@
     font-size:3.5rem;
     line-height:1.15;
     margin-bottom:25px;
-    color: #3B2115;
+    color: #0A2235;
     overflow-wrap: anywhere;
 }
 

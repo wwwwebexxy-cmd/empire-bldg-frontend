@@ -80,10 +80,12 @@ function ResetPassword() {
 
                 <div className="auth-header">
 
+                    <img className="auth-brand-logo" src="/ebm-logo.png" alt="Empire Building Material logo" />
+
                     <h1>Reset Password</h1>
 
                     <p>
-                        Create a strong new password to secure your Easy Time account.
+                        Create a strong new password to secure your Empire Building Material account.
                     </p>
 
                 </div>

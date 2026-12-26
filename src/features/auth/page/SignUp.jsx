@@ -149,9 +149,11 @@ function Signup() {
 
                     <div className="auth-header">
 
+                        <img className="auth-brand-logo" src="/ebm-logo.png" alt="Empire Building Material logo" />
+
                         <h1>Create Account</h1>
 
-                        <p>Create your Easy Time account and explore our home collections.</p>
+                        <p>Create your Empire Building Material account and explore our products.</p>
 
                     </div>
 

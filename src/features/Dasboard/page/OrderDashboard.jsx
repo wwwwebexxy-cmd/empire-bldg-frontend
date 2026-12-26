@@ -18,7 +18,6 @@ import CouponUsageEditor from "./CouponUsageEditor";
 import WelcomeBonusEditor from "./WelcomeBonusEditor";
 import WelcomeBonusPage from "./WelcomeBonusPage";
 import TokenBlacklistPage from "./TokenBlacklistPage";
-import navbarLogo from "../../../assets/easytime/easy-time-wordmark.png";
 import { getImageUrl } from "../../../utils/imageUrl";
 import { logoutSession } from "../../../lib/ApiClient";
 import { getPasswordPolicyError } from "../../auth/passwordPolicy";
@@ -32,7 +31,7 @@ import "../styles/VariantResponsive.css";
 const resources = {
     users: { label: "Users", group: "Customers", fields: ["email", "password", "first_name", "last_name", "role", "is_staff", "is_active"], columns: ["email", "first_name", "last_name", "role", "last_login", "is_active"] },
     categories: { label: "Categories", group: "Catalog", fields: ["name", "image", "is_active"], columns: ["name", "image", "is_active"] },
-    subcategories: { label: "Subcategories", group: "Catalog", fields: ["category", "name", "image", "is_active"], columns: ["id", "category", "name", "image", "is_active"] },
+    subcategories: { label: "Subcategories", group: "Catalog", fields: ["category", "name", "is_active"], columns: ["id", "category", "name", "is_active"] },
     offers: { label: "Offers", group: "Catalog", fields: ["title", "description", "image", "discount_type", "discount_percentage", "fixed_amount", "start_date", "end_date", "is_active", "products", "variants"], columns: ["title", "products", "variants", "discount_type", "discount_value", "start_date", "end_date", "is_active"] },
     brands: { label: "Brands", itemLabel: "Brand", group: "Catalog", fields: ["name"], columns: ["name"] },
     colors: { label: "Colors", group: "Catalog", fields: ["name", "code"], columns: ["name", "code"] },
@@ -162,7 +161,7 @@ function fieldsFromSchema(schema, resource) {
         if (resource === "brands" && name === "slug") return false;
         if (resource === "users" && ["last_login", "date_joined", "groups", "user_permissions"].includes(name)) return false;
         if (resource === "categories" && !["name", "image", "is_active"].includes(name)) return false;
-        if (resource === "subcategories" && !["category", "name", "image", "is_active"].includes(name)) return false;
+        if (resource === "subcategories" && !["category", "name", "is_active"].includes(name)) return false;
         if (resource === "unit-types" && name !== "name") return false;
         if (resource === "units" && !["unit_type", "name"].includes(name)) return false;
         if (resource === "product-variants" && !["product", "color", "sku", "price_type", "price", "stock"].includes(name)) return false;
@@ -403,7 +402,7 @@ export default function OrderDashboard() {
 
     return <div className="admin-app">
         <aside className={`admin-sidebar ${sidebarOpen ? "open" : ""}`}>
-            <div className="admin-brand"><span className="admin-brand-logo" aria-label="Easy Time Curtains & Blinds"><img src={navbarLogo} alt="" /></span><button type="button" className="admin-close" onClick={() => setSidebarOpen(false)} aria-label="Close navigation"><FiX aria-hidden="true" /></button></div>
+            <div className="admin-brand"><span className="admin-brand-logo"><img src="/ebm-logo.png" alt="Empire Building Material logo" /></span><button type="button" className="admin-close" onClick={() => setSidebarOpen(false)} aria-label="Close navigation"><FiX aria-hidden="true" /></button></div>
             <nav className="admin-nav">{navGroups.map((group) => <div key={group.title}><p className="admin-nav-label">{group.title}</p>{group.items.map(({ key, label, icon: Icon }) => <button key={key} className={`admin-nav-item ${pathKey === key ? "active" : ""}`} onClick={() => go(key)}><Icon /><span>{label}</span></button>)}</div>)}</nav>
             <div className="admin-sidebar-footer"><div className="admin-user"><span>{(getAuthValue("first_name") || "S").slice(0, 1).toUpperCase()}</span><div><strong>{getAuthValue("first_name") || "Super Admin"}</strong><small>Super Admin</small></div></div><button className="admin-nav-item admin-logout-button" onClick={logout}><FiLogOut /><span>Sign out</span></button></div>
         </aside>
@@ -440,7 +439,7 @@ function Overview({ data, loading }) {
         count: count(statuses[key], statuses[label], data?.[`${key}_orders`], data?.[`${key}_count`]),
     }));
     const catalogRows = [
-        ["Products", "products", "#d17a08"],
+        ["Products", "products", "#B94B05"],
         ["Categories", "categories", "#337cb6"],
         ["Subcategories", "subcategories", "#397c80"],
         ["Offers", "offers", "#7956b5"],
@@ -673,7 +672,7 @@ function ResourceEditorPage({ resource, id, schema }) {
     const config = resources[resource];
     const navigate = useNavigate();
     const editing = Boolean(id);
-    const [values, setValues] = useState(() => resource === "offers" ? { discount_type: "PERCENTAGE", is_active: true } : resource === "trust-benefits" ? { display_order: 1, is_active: true } : resource === "product-highlights" ? { highlight_type: "message", icon_key: "tag", background_color: "#3B2115", text_color: "#FFFFFF", display_order: 0, rotation_seconds: 4, is_active: true } : resource === "product-messages" ? { message_type: "text", background_color: "#F3E7D8", text_color: "#3B2115", display_order: 0, rotation_seconds: 4, is_active: true } : {});
+    const [values, setValues] = useState(() => resource === "offers" ? { discount_type: "PERCENTAGE", is_active: true } : resource === "trust-benefits" ? { display_order: 1, is_active: true } : resource === "product-highlights" ? { highlight_type: "message", icon_key: "tag", background_color: "#0A2235", text_color: "#FFFFFF", display_order: 0, rotation_seconds: 4, is_active: true } : resource === "product-messages" ? { message_type: "text", background_color: "#E5E1D9", text_color: "#0A2235", display_order: 0, rotation_seconds: 4, is_active: true } : {});
     const [references, setReferences] = useState({});
     const [loading, setLoading] = useState(editing);
     const [saving, setSaving] = useState(false);
@@ -797,7 +796,7 @@ function OrderEditPage({ id }) {
 
 function ResourceModal({ resource, schema, mode, row, initialValues = {}, onClose, onSaved }) {
     const config = resources[resource];
-    const [values, setValues] = useState(() => normalizeResourceValues({ ...(resource === "offers" ? { discount_type: "PERCENTAGE", is_active: true } : resource === "product-highlights" ? { highlight_type: "message", icon_key: "tag", background_color: "#3B2115", text_color: "#FFFFFF", display_order: 0, rotation_seconds: 4, is_active: true } : resource === "product-messages" ? { message_type: "text", background_color: "#F3E7D8", text_color: "#3B2115", display_order: 0, rotation_seconds: 4, is_active: true } : {}), ...(row || {}), ...initialValues }, resource));
+    const [values, setValues] = useState(() => normalizeResourceValues({ ...(resource === "offers" ? { discount_type: "PERCENTAGE", is_active: true } : resource === "product-highlights" ? { highlight_type: "message", icon_key: "tag", background_color: "#0A2235", text_color: "#FFFFFF", display_order: 0, rotation_seconds: 4, is_active: true } : resource === "product-messages" ? { message_type: "text", background_color: "#E5E1D9", text_color: "#0A2235", display_order: 0, rotation_seconds: 4, is_active: true } : {}), ...(row || {}), ...initialValues }, resource));
     const [saving, setSaving] = useState(false);
     const [requestError, setRequestError] = useState(null);
     const [references, setReferences] = useState({});
@@ -945,7 +944,7 @@ function ProductTools({ productId }) {
     const productVariants = variants.rows.filter(belongsToProduct);
     const productImages = images.rows.filter(belongsToProduct);
     const remove = async () => { try { await deleteResource(deleting.resource, recordId(deleting.row)); toast.success("Record deleted"); setDeleting(null); variants.reload(); images.reload(); } catch (error) { toast.error(getErrorMessage(error, "Could not delete record")); } };
-    return <div className="product-tools"><div className="product-tools-heading"><h3>Product management</h3><span>Manage variants, single/multiple prices, sizes, units, and images.</span></div><div className="product-tool-section"><div className="product-tool-title"><strong>Variants</strong><button type="button" className="admin-button secondary" onClick={() => setModal({ type: "variant", mode: "create", initialValues: { product: productId } })}><FiPlus /> Add variant</button></div>{variants.loading ? <LoadingState label="Loading variants…" /> : productVariants.length ? <div className="nested-table">{productVariants.map((variant) => <div className="nested-row-wrap" key={recordId(variant)}><div className="nested-row"><span><strong>{recordLabel(variant.color) || "Variant"}</strong><small>{variant.price_type === "multiple" ? "Multiple Price" : `Single Price · ${variant.price ? money(variant.price) : "Price not set"} · Stock ${variant.stock ?? 0}`}</small></span><span><button type="button" className="table-icon" onClick={() => setModal({ type: "variant", mode: "edit", row: variant })}><FiEdit3 /></button><button type="button" className="table-icon danger" onClick={() => setDeleting({ resource: "product-variants", row: variant })}><FiTrash2 /></button></span></div></div>)}</div> : <p className="admin-muted product-empty">No variants linked to this product.</p>}</div><div className="product-tool-section"><div className="product-tool-title"><strong>Product images</strong><button type="button" className="admin-button secondary" onClick={() => setModal({ type: "image", resource: "product-images", mode: "create", initialValues: { product: productId } })}><FiPlus /> Upload image</button></div>{images.loading ? <LoadingState label="Loading images…" /> : productImages.length ? <div className="image-thumb-grid">{productImages.map((image) => <div className="image-thumb" key={recordId(image)}><img src={image.image || image.url} alt={image.alt_text || "Product"} /><button type="button" onClick={() => setDeleting({ resource: "product-images", row: image })}><FiTrash2 /></button></div>)}</div> : <p className="admin-muted product-empty">No images uploaded for this product.</p>}</div>{modal?.type === "variant" && <VariantEditorModal productId={productId} schema={schema} mode={modal.mode} row={modal.row} onClose={() => setModal(null)} onSaved={() => { setModal(null); variants.reload(); }} />}{modal?.type === "image" && <ResourceModal resource={modal.resource} schema={schema} mode={modal.mode} row={modal.row} initialValues={modal.initialValues} onClose={() => setModal(null)} onSaved={() => { setModal(null); images.reload(); }} />}{deleting && <ConfirmDialog message="Delete this product record permanently?" onCancel={() => setDeleting(null)} onConfirm={remove} />}</div>;
+    return <div className="product-tools"><div className="product-tools-heading"><h3>Product management</h3><span>Manage variants, single/multiple prices, sizes, units, and images.</span></div><div className="product-tool-section"><div className="product-tool-title"><strong>Variants</strong><button type="button" className="admin-button secondary" onClick={() => setModal({ type: "variant", mode: "create", initialValues: { product: productId } })}><FiPlus /> Add variant</button></div>{variants.loading ? <LoadingState label="Loading variants…" /> : productVariants.length ? <div className="nested-table">{productVariants.map((variant) => <div className="nested-row-wrap" key={recordId(variant)}><div className="nested-row"><span><strong>{recordLabel(variant.color) || "Variant"}</strong><small>{variant.price_type === "multiple" ? "Multiple Price" : `Single Price · ${variant.price ? money(variant.price) : "Price on request"} · Stock ${variant.stock ?? 0}`}</small></span><span><button type="button" className="table-icon" onClick={() => setModal({ type: "variant", mode: "edit", row: variant })}><FiEdit3 /></button><button type="button" className="table-icon danger" onClick={() => setDeleting({ resource: "product-variants", row: variant })}><FiTrash2 /></button></span></div></div>)}</div> : <p className="admin-muted product-empty">No variants linked to this product.</p>}</div><div className="product-tool-section"><div className="product-tool-title"><strong>Product images</strong><button type="button" className="admin-button secondary" onClick={() => setModal({ type: "image", resource: "product-images", mode: "create", initialValues: { product: productId } })}><FiPlus /> Upload image</button></div>{images.loading ? <LoadingState label="Loading images…" /> : productImages.length ? <div className="image-thumb-grid">{productImages.map((image) => <div className="image-thumb" key={recordId(image)}><img src={image.image || image.url} alt={image.alt_text || "Product"} /><button type="button" onClick={() => setDeleting({ resource: "product-images", row: image })}><FiTrash2 /></button></div>)}</div> : <p className="admin-muted product-empty">No images uploaded for this product.</p>}</div>{modal?.type === "variant" && <VariantEditorModal productId={productId} schema={schema} mode={modal.mode} row={modal.row} onClose={() => setModal(null)} onSaved={() => { setModal(null); variants.reload(); }} />}{modal?.type === "image" && <ResourceModal resource={modal.resource} schema={schema} mode={modal.mode} row={modal.row} initialValues={modal.initialValues} onClose={() => setModal(null)} onSaved={() => { setModal(null); images.reload(); }} />}{deleting && <ConfirmDialog message="Delete this product record permanently?" onCancel={() => setDeleting(null)} onConfirm={remove} />}</div>;
 }
 
 function VariantEditorModal({ productId, mode, row, onClose, onSaved }) {

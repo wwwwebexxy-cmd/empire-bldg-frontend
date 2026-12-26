@@ -4,13 +4,15 @@ import "./Home.css";
 import "./easyTimeHome.css";
 import EasyTimeHero from "./components/EasyTimeHero";
 import EasyTimeCategorySection from "./components/EasyTimeCategorySection";
-import EasyTimeFamilySection from "./components/EasyTimeFamilySection";
-import EasyTimeTrustSection from "./components/EasyTimeTrustSection";
-import EasyTimeServiceFeature from "./components/EasyTimeServiceFeature";
 import HomepageBrandSection from "./components/HomepageBrandSection";
 import HomepageProductSection from "./components/HomepageProductSection";
 import Homepage_Query from "./queries/Homepage_Query";
 import ContactUs from "../../components/Contact";
+import {
+    CoatingSolutionsSection,
+    VisionMissionSection,
+    WhyChooseUsSection,
+} from "../company-profile/CompanyProfileSections";
 
 const asArray = (value) => {
     if (Array.isArray(value)) return value;
@@ -22,24 +24,21 @@ const asArray = (value) => {
 function Home() {
     const { data: homepageData = {} } = Homepage_Query();
     const { hash } = useLocation();
-    const homepageReady = Array.isArray(homepageData.categories);
 
     useEffect(() => {
-        if (hash === "#contact" && homepageReady) {
-            document.getElementById("contact")?.scrollIntoView({ behavior: "auto", block: "start" });
+        if (hash === "#contact") {
+            window.requestAnimationFrame(() => {
+                document.getElementById("contact")?.scrollIntoView({ behavior: "auto", block: "start" });
+            });
         }
-    }, [hash, homepageReady]);
+    }, [hash]);
 
+    const shopByBrand = asArray(homepageData.shop_by_brand);
     const categories = asArray(homepageData.categories);
     const heroBanners = asArray(homepageData.hero_banners);
-    const newArrivals = homepageData.new_arrivals;
-    const trendingNow = homepageData.trending_now;
-    const topDeals = homepageData.top_deals;
-    const bestSellers = homepageData.best_sellers;
-    const justForYou = homepageData.just_for_you;
-    const shopByBrand = asArray(homepageData.shop_by_brand);
-    const recentlyViewed = homepageData.recently_viewed;
-
+    const newArrivals = asArray(homepageData.new_arrivals);
+    const trendingNow = asArray(homepageData.trending_now);
+    const justForYou = asArray(homepageData.just_for_you);
     return (
         <main className="homepage-discovery easytime-home">
             <EasyTimeHero banners={heroBanners} />
@@ -47,23 +46,33 @@ function Home() {
             <HomepageProductSection
                 id="new-arrivals"
                 title="New Arrivals"
-                eyebrow="A THOUGHTFUL START"
-                subtitle="Fresh ideas for curtains, blinds and the finishing details."
+                eyebrow="JUST ADDED"
+                subtitle="Explore the latest products added to our catalogue."
                 section={newArrivals}
                 viewAllTo="/shop?sort=new"
                 showNewBadge
-                tone="new"
             />
-            <HomepageProductSection title="Trending Now" eyebrow="Popular right now" section={trendingNow} tone="trending" />
-            <HomepageProductSection title="Top Deals" eyebrow="Special selections" section={topDeals} tone="deals" />
-            <HomepageProductSection title="Best Seller" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
-            <HomepageProductSection title="Just For You" eyebrow="Picked for your space" section={justForYou} tone="personal" />
+            <HomepageProductSection
+                id="trending-now"
+                title="Trending Now"
+                eyebrow="POPULAR PICKS"
+                subtitle="Products getting attention across current projects."
+                section={trendingNow}
+                viewAllTo="/shop"
+                tone="trending"
+            />
+            <HomepageProductSection
+                id="just-for-you"
+                title="Just For You"
+                eyebrow="CURATED FOR YOU"
+                subtitle="A focused selection from the EBM product catalogue."
+                section={justForYou}
+                viewAllTo="/shop"
+            />
             <HomepageBrandSection brands={shopByBrand} />
-
-            <EasyTimeFamilySection availableCategories={categories} />
-            <EasyTimeTrustSection />
-            <HomepageProductSection title="Recently viewed" eyebrow="Pick up where you left off" section={recentlyViewed} tone="recent" />
-            <EasyTimeServiceFeature />
+            <VisionMissionSection />
+            <CoatingSolutionsSection />
+            <WhyChooseUsSection />
             <ContactUs />
         </main>
     );

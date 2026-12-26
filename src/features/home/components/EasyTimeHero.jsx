@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
 import { getImageUrl } from "../../../utils/imageUrl";
@@ -12,6 +12,7 @@ function EasyTimeHero({ banners = [] }) {
     }, [banners]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
+    const mediaRef = useRef(null);
 
     useEffect(() => {
         setCurrentIndex(0);
@@ -19,11 +20,19 @@ function EasyTimeHero({ banners = [] }) {
 
     useEffect(() => {
         if (slides.length < 2 || isPaused) return undefined;
-        const timer = window.setInterval(() => {
-            setCurrentIndex((index) => (index + 1) % slides.length);
-        }, 2000);
+        const timer = window.setInterval(() => setCurrentIndex((index) => (index + 1) % slides.length), 5500);
         return () => window.clearInterval(timer);
     }, [isPaused, slides.length]);
+
+    useEffect(() => {
+        const media = mediaRef.current;
+        if (!media || !slides.length) return;
+        const slideWidth = media.clientWidth;
+        media.scrollTo({
+            left: slideWidth * currentIndex,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
+    }, [currentIndex, slides.length]);
 
     if (!slides.length) return null;
 
@@ -31,13 +40,24 @@ function EasyTimeHero({ banners = [] }) {
     return (
         <section
             className="easytime-hero"
-            aria-label="Featured Easy Time collections"
+            aria-label="Featured Empire Building Material collections"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onFocusCapture={() => setIsPaused(true)}
             onBlurCapture={() => setIsPaused(false)}
         >
-            <div className="easytime-hero-media" aria-hidden="true">
+            <div
+                className="easytime-hero-media"
+                ref={mediaRef}
+                role="region"
+                aria-label="Hero banners. Swipe or scroll horizontally to browse."
+                onScroll={(event) => {
+                    const width = event.currentTarget.clientWidth;
+                    if (!width) return;
+                    const nextIndex = Math.round(event.currentTarget.scrollLeft / width);
+                    setCurrentIndex((index) => index === nextIndex ? index : nextIndex);
+                }}
+            >
                 {slides.map((slide, index) => {
                     const image = getImageUrl(slide.image);
                     return (
@@ -53,7 +73,7 @@ function EasyTimeHero({ banners = [] }) {
                 {activeSlide.title && <h1 id="easytime-hero-title">{activeSlide.title}</h1>}
                 {activeSlide.description && <p>{activeSlide.description}</p>}
                 {activeSlide.button_text && <div className="easytime-hero-actions">
-                    <Link className="easytime-button easytime-button--primary" to="/#easytime-categories">
+                        <Link className="easytime-button easytime-button--primary" to="/#shop-by-collection">
                         {activeSlide.button_text} <FaArrowRight aria-hidden="true" />
                     </Link>
                 </div>}

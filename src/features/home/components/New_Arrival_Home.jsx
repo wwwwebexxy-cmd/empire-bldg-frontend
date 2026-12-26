@@ -16,7 +16,7 @@ import ProductMessageRail from "./ProductMessageRail";
 import { getProductDetailsPath } from "../../../utils/productUrl";
 import textileImage from "../../../assets/easytime/fabric-board.webp";
 
-const MAX_PRODUCTS_PER_SECTION = 16;
+const MAX_PRODUCTS_PER_SECTION = 10;
 const hasValue = (value) => value !== null && value !== undefined && value !== "";
 
 function getProductSelection(product) {
@@ -116,7 +116,7 @@ function New_Arrival_Home({
                         </div>
                         <div className="view-all-link skeleton" style={{ width: "80px", height: "24px", padding: 0 }} />
                     </div>
-                    <div className="grid-container"><div className="new-arrivals-grid">{Array.from({ length: 16 }).map((_, index) => <div key={index} className="new-product-card"><div className="image-container skeleton" /><div className="product-details" style={{ marginTop: "15px" }}><div className="skeleton skeleton-text" style={{ width: "40%" }} /><div className="skeleton skeleton-text" style={{ width: "80%", height: "18px" }} /><div className="skeleton skeleton-text" style={{ width: "30%", marginTop: "8px" }} /></div></div>)}</div></div>
+                    <div className="grid-container"><div className="new-arrivals-grid">{Array.from({ length: 10 }).map((_, index) => <div key={index} className="new-product-card"><div className="image-container skeleton" /><div className="product-details" style={{ marginTop: "15px" }}><div className="skeleton skeleton-text" style={{ width: "40%" }} /><div className="skeleton skeleton-text" style={{ width: "80%", height: "18px" }} /><div className="skeleton skeleton-text" style={{ width: "30%", marginTop: "8px" }} /></div></div>)}</div></div>
                 </section>
             </div>
         );
@@ -174,7 +174,7 @@ function New_Arrival_Home({
                                             <div className="price-area">
                                                 {hasOffer && discountAmount > 0 && <span className="price-savings">Save {isFixedOffer ? <DirhamAmount value={offerDiscountValue ?? discountAmount} /> : `${offerDiscountValue ?? discountPercentage}%`}</span>}
                                                 {originalPrice !== null && <span className="old-price"><DirhamAmount value={originalPrice} fallback="Price unavailable" /></span>}
-                                                <span className="product-price"><DirhamAmount value={currentPrice} fallback="Price unavailable" /></span>
+                                                <span className="product-price"><DirhamAmount value={currentPrice} fallback="Price on request" /></span>
                                             </div>
                                         </div>
                                     </div>

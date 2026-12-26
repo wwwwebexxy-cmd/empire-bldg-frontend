@@ -601,7 +601,8 @@ function Single_product() {
     const selectedPriceInfo = selectedVariant?.price_type === 'single'
         ? selectedVariant
         : (selectedSizeVariant || availableSizes?.[0]);
-    const selectedCurrentPrice = Number(selectedPriceInfo?.discounted_price ?? selectedPriceInfo?.price ?? 0);
+    const hasSelectedPrice = selectedPriceInfo?.price !== null && selectedPriceInfo?.price !== undefined && selectedPriceInfo?.price !== "";
+    const selectedCurrentPrice = hasSelectedPrice ? Number(selectedPriceInfo?.discounted_price ?? selectedPriceInfo?.price) : 0;
     const selectedOriginalPrice = Number(selectedPriceInfo?.price ?? 0);
 
     const selectedStorage = selectedSizeVariant?.unit
@@ -633,7 +634,7 @@ function Single_product() {
             || selectedVariant.images?.find((image) => image.is_primary)?.image
             || selectedVariant.images?.[0]?.image;
         const imageUrl = selectedImage ? getImageUrl(selectedImage) : new URL(livingRoomImage, window.location.origin).href;
-        const description = (descriptionText || `Discover ${productHeading} at Easy Time Curtains & Blinds.`)
+        const description = (descriptionText || `Discover ${productHeading} at Empire Building Material.`)
             .replace(/\s+/g, " ")
             .slice(0, 200);
         const url = new URL(
@@ -647,7 +648,7 @@ function Single_product() {
         ).href;
 
         return updateProductMetadata({
-            title: `${productHeading} | Easy Time Curtains & Blinds`,
+            title: `${productHeading} | Empire Building Material`,
             description,
             url,
             image: imageUrl,
@@ -678,6 +679,11 @@ function Single_product() {
         : (selectedSizeVariant?.stock || 0) - cartQuantity;
 
     const addTocart = async () => {
+
+        if (!hasSelectedPrice) {
+            showToast.info("Contact us to request this product's price.");
+            return;
+        }
 
         if (isApplyingCoupon) {
             showToast.info("Please wait while the coupon is being validated.");
@@ -865,8 +871,8 @@ function Single_product() {
             storage: selectedStorageLabel,
         });
         const shareUrl = new URL(sharePath, window.location.origin).href;
-        const shareTitle = `${productHeading} | Easy Time Curtains & Blinds`;
-        const shareText = `Discover ${productHeading} at Easy Time Curtains & Blinds.`;
+        const shareTitle = `${productHeading} | Empire Building Material`;
+        const shareText = `Discover ${productHeading} at Empire Building Material.`;
 
         try {
             if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -913,7 +919,7 @@ function Single_product() {
                     <div className="main-image-wrapper">
                         <div className="main-image" style={{ cursor: 'pointer' }}>
                             <button className="wishlist-icon" onClick={(e) => { e.stopPropagation(); addToWishlist(); }}>
-                                {isWishlisted ? <FaHeart color="#fd0707ff" /> : <FaRegHeart color="#3B2115" />}
+                                {isWishlisted ? <FaHeart color="#fd0707ff" /> : <FaRegHeart color="#0A2235" />}
                             </button>
                             <button
                                 type="button"
@@ -1039,6 +1045,9 @@ function Single_product() {
                                 : (selectedSizeVariant || availableSizes?.[0]);
 
                             if (!itemPriceInfo) return null;
+                            if (itemPriceInfo.price === null || itemPriceInfo.price === undefined || itemPriceInfo.price === "") {
+                                return <strong className="price-on-request-label">Price on request</strong>;
+                            }
 
                             let currentPrice = Number(itemPriceInfo.discounted_price || itemPriceInfo.price || 0);
                             let originalPrice = Number(itemPriceInfo.price || 0);
@@ -1078,7 +1087,7 @@ function Single_product() {
                         })()}
                     </div>
 
-                    <ProductCouponInput value={couponCode} onChange={handleCouponCodeChange} onApply={handleApplyCoupon} applying={isApplyingCoupon} locked={isCouponLocked} error={couponError} />
+                    {hasSelectedPrice && <ProductCouponInput value={couponCode} onChange={handleCouponCodeChange} onApply={handleApplyCoupon} applying={isApplyingCoupon} locked={isCouponLocked} error={couponError} />}
 
                     {(descriptionText || keyFeatures.length > 0) && (
                         <div className="product-content-details" aria-label="Product details">
@@ -1134,8 +1143,10 @@ function Single_product() {
                     </div>
 
                     <div className="price-right-section" style={{ marginBottom: '15px' }}>
-                        <SavingsLabel originalPrice={selectedOriginalPrice} currentPrice={selectedCurrentPrice} offer={data?.offer} offerDiscountType={data?.offer_discount_type} offerDiscountValue={data?.offer_discount_value} />
-                        <span className="price-value"><DirhamAmount value={selectedCurrentPrice} /></span>
+                        {hasSelectedPrice ? <>
+                            <SavingsLabel originalPrice={selectedOriginalPrice} currentPrice={selectedCurrentPrice} offer={data?.offer} offerDiscountType={data?.offer_discount_type} offerDiscountValue={data?.offer_discount_value} />
+                            <span className="price-value"><DirhamAmount value={selectedCurrentPrice} /></span>
+                        </> : <strong className="price-on-request-label">Price on request</strong>}
                     </div>
 
                     <div className="stock-status">
@@ -1155,7 +1166,7 @@ function Single_product() {
                     </div>
 
                     <div className="sigle_product_cart-buy">
-                        <button className="add-to-cart-amazon-btn" onClick={addTocart} disabled={isApplyingCoupon || isAddingToCart}>{isAddingToCart ? "ADDING..." : "ADD TO CART"}</button>
+                        {hasSelectedPrice ? <button className="add-to-cart-amazon-btn" onClick={addTocart} disabled={isApplyingCoupon || isAddingToCart}>{isAddingToCart ? "ADDING..." : "ADD TO CART"}</button> : <a className="add-to-cart-amazon-btn request-price-link" href="/#contact">REQUEST A PRICE</a>}
                     </div>
 
                     <div className="sold-by">

@@ -7,12 +7,12 @@ function EasyTimeCategorySection({ availableCategories = [] }) {
     if (!categories.length) return null;
 
     return (
-        <section className="easytime-categories easytime-section" id="easytime-categories" aria-labelledby="easytime-categories-title">
+        <section className="easytime-categories easytime-section" id="shop-by-collection" aria-labelledby="easytime-categories-title">
             <header className="easytime-section-heading">
                 <div>
-                    <span className="easytime-eyebrow">EXPLORE CATEGORIES</span>
-                    <h2 id="easytime-categories-title">Shop by Category</h2>
-                    <p>Find curtains, blinds, fabrics, furniture and more for your space.</p>
+                    <span className="easytime-eyebrow">BROWSE THE CATALOGUE</span>
+                    <h2 id="easytime-categories-title">Shop by Collection</h2>
+                    <p>Explore sanitaryware and electrical product collections for your project.</p>
                 </div>
                 <Link to="/shop" className="easytime-text-link">Shop all products <span aria-hidden="true">→</span></Link>
             </header>
@@ -26,7 +26,7 @@ function EasyTimeCategorySection({ availableCategories = [] }) {
                             </span>
                             <span className="easytime-category-copy">
                                 <strong>{category.name}</strong>
-                                <span className="easytime-category-cta">Shop category <b aria-hidden="true">↗</b></span>
+                                <span className="easytime-category-cta">Explore collection <b aria-hidden="true">↗</b></span>
                             </span>
                         </Link>
                     );

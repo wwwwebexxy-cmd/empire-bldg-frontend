@@ -111,8 +111,10 @@ const Invoice = () => {
 
                     <div className="invoice-company">
 
+                        <img className="invoice-company-logo" src="/ebm-logo.png" alt="Empire Building Material logo" />
+
                         <h1>
-                            Easy Time Curtains &amp; Blinds
+                            Empire Building Material
                         </h1>
 
                         <p>
@@ -411,7 +413,7 @@ const Invoice = () => {
 
                         <p>
                             Thank you for shopping with
-                            <strong> Easy Time Curtains &amp; Blinds </strong>.
+                            <strong> Empire Building Material </strong>.
                         </p>
 
                         <p>

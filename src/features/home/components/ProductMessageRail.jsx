@@ -27,8 +27,8 @@ export default function ProductMessageRail({ messages = [] }) {
 
     if (!current) return null;
 
-    const backgroundColor = "#F3E7D8";
-    const textColor = "#3B2115";
+    const backgroundColor = "#E5E1D9";
+    const textColor = "#0A2235";
     const label = current.text;
 
     return (

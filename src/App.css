@@ -9,7 +9,7 @@ body{
   display: grid;
   place-items: center;
   padding: 24px;
-  background: #FCF7F0;
+  background: #F3F1EB;
 }
 
 .app-loading-card {
@@ -20,10 +20,10 @@ body{
   justify-content: center;
   gap: 14px;
   padding: 28px;
-  border: 1px solid #E8DCCF;
+  border: 1px solid #D0CCC3;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 12px 35px rgba(59, 33, 21, .08);
+  box-shadow: 0 12px 35px rgba(10, 34, 53, .08);
 }
 
 .app-loading-logo {

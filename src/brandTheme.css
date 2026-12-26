@@ -1,15 +1,16 @@
-/* Easy Time Curtains & Blinds theme layer.
- * Palette: logo copper, espresso brown, warm ivory and sand.
- * This file applies the Easy Time palette across shared storefront and account surfaces.
+/* Empire Building Material brand layer.
+ * Palette: logo navy and orange, warm ivory and neutral stone.
+ * Apply the same palette across storefront and account surfaces.
  */
 :root {
-    --brand-espresso: #3B2115;
-    --brand-copper: #A64F1C;
-    --brand-copper-dark: #7B3515;
-    --brand-earth: #6D5040;
-    --brand-soft: #F5EADF;
-    --brand-line: #E2D0BD;
-    --brand-focus: rgba(166, 79, 28, .28);
+    --brand-espresso: #0A2235;
+    --brand-copper: #B94B05;
+    --brand-copper-dark: #A94204;
+    --brand-earth: #526373;
+    --brand-soft: #F3F1EB;
+    --brand-white: #E5E1D9;
+    --brand-line: #D0CCC3;
+    --brand-focus: rgba(185, 75, 5, .28);
 
     --admin-ink: var(--brand-espresso);
     --admin-muted: var(--brand-earth);
@@ -44,7 +45,7 @@ h4,
 
 .nav_main {
     border-bottom: 1px solid var(--brand-line);
-    box-shadow: 0 4px 18px rgba(59, 33, 21, .06);
+    box-shadow: 0 4px 18px rgba(10, 34, 53, .06);
 }
 
 .nav_link,
@@ -122,16 +123,16 @@ a.nav_link.active,
 .mobile_categories a:hover,
 .mobile_categories a:focus-visible,
 .mobile_categories a.active {
-    background: #F3E7D8;
+    background: #E5E1D9;
 }
 
 .mobile_bottom_item.active .mobile_bottom_icon,
 .mobile_bottom_item.active .bottom_icon {
-    background: #F3E7D8;
+    background: #E5E1D9;
     color: var(--brand-copper);
 }
 
-/* Generic footer fallback; the Easy Time footer sets its own higher-specificity surface. */
+/* Generic footer fallback; the shared footer sets its brand surface. */
 .footer {
     background: var(--brand-soft);
     color: var(--brand-espresso);
@@ -188,7 +189,7 @@ a.nav_link.active,
 .homepage-benefit-icon,
 .speciality_icon {
     color: var(--brand-copper);
-    background: #F3E7D8;
+    background: #E5E1D9;
 }
 
 .homepage-state button,
@@ -316,13 +317,13 @@ a.nav_link.active,
 
 /* Authentication surfaces follow the same calm, factual visual system. */
 .login-container {
-    background: linear-gradient(135deg, var(--brand-soft), #F3E7D8);
+    background: linear-gradient(135deg, var(--brand-soft), #E5E1D9);
 }
 
 .login-box {
     border-color: var(--brand-line);
     border-top-color: var(--brand-copper);
-    box-shadow: 0 15px 45px rgba(59, 33, 21, .12);
+    box-shadow: 0 15px 45px rgba(10, 34, 53, .12);
 }
 
 .auth-header h1 {
@@ -377,7 +378,7 @@ a.nav_link.active,
 .orders-list .order-product-entry {
     background: #fff;
     border-color: var(--brand-line);
-    box-shadow: 0 8px 24px rgba(59, 33, 21, .06);
+    box-shadow: 0 8px 24px rgba(10, 34, 53, .06);
 }
 
 .order-summary h2,
@@ -457,12 +458,12 @@ a.nav_link.active,
 .life-line-payment-option:hover,
 .life-line-payment-option.active {
     border-color: var(--brand-copper);
-    background: #F7FBF8;
+    background: #E5E1D9;
 }
 
 .life-line-address-card.active {
     border-color: var(--brand-copper);
-    background: #F3E7D8;
+    background: #E5E1D9;
 }
 
 .life-line-address-card input,
@@ -491,7 +492,7 @@ a.nav_link.active,
 
 .order-invoice-button:hover:not(:disabled),
 .orders-btn:hover {
-    background: #2A160E;
+    background: #071829;
 }
 
 .continue-shopping {
@@ -608,13 +609,13 @@ a.nav_link.active,
     border: 0;
 }
 
-/* Hero/media overlays keep text readable against the Easy Time espresso palette. */
+/* Hero/media overlays keep white text readable against the navy brand palette. */
 .hero-split-layout {
     background: var(--brand-soft);
 }
 
 .hero-overlay {
-    background: linear-gradient(90deg, rgba(59, 33, 21, .82) 0%, rgba(59, 33, 21, .42) 38%, rgba(59, 33, 21, .05) 72%);
+    background: linear-gradient(90deg, rgba(10, 34, 53, .82) 0%, rgba(10, 34, 53, .42) 38%, rgba(10, 34, 53, .05) 72%);
 }
 
 .hero-content h1,
@@ -670,6 +671,21 @@ a.nav_link.active,
     background: transparent;
 }
 
+.admin-brand-logo img {
+    display: block;
+    width: 70px;
+    height: 76px;
+    object-fit: contain;
+}
+
+.auth-brand-logo {
+    display: block;
+    width: min(150px, 42vw);
+    height: 156px;
+    object-fit: contain;
+    margin: 0 auto 12px;
+}
+
 .admin-nav-item,
 .admin-button.secondary,
 .admin-menu,
@@ -680,7 +696,7 @@ a.nav_link.active,
 
 .admin-nav-item:hover,
 .admin-nav-item.active {
-    background: #F3E7D8;
+    background: #E5E1D9;
     color: var(--brand-copper);
 }
 
@@ -699,17 +715,17 @@ a.nav_link.active,
 .admin-stat-icon.orange,
 .admin-stat-icon.pink,
 .avatar.soft {
-    background: #F3E7D8;
+    background: #E5E1D9;
     color: var(--brand-copper);
 }
 
 .admin-stat-icon.blue {
-    background: #E7F0F8;
+    background: #E5E1D9;
     color: var(--brand-espresso);
 }
 
 .admin-stat-icon.purple {
-    background: #EEF2F6;
+    background: #E5E1D9;
     color: var(--brand-earth);
 }
 
@@ -733,7 +749,7 @@ a.nav_link.active,
 .admin-table tbody tr:hover,
 .admin-table tbody tr:focus-visible,
 .table-wrap tbody tr:hover {
-    background: #F7FBF8;
+    background: #E5E1D9;
 }
 
 .admin-table td,
@@ -760,7 +776,7 @@ a.nav_link.active,
 }
 
 .admin-brand-mark {
-    box-shadow: 0 7px 15px rgba(59, 33, 21, .16);
+    box-shadow: 0 7px 15px rgba(10, 34, 53, .16);
 }
 
 .admin-focus,

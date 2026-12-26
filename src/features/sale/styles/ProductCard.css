@@ -53,7 +53,7 @@
 }
 
 .product_card:focus-visible {
-    outline: 3px solid #A64F1C;
+    outline: 3px solid #B94B05;
     outline-offset: 3px;
 }
 
@@ -115,9 +115,9 @@
     padding: 5px 9px;
     border: 0;
     border-radius: 999px 0 0 0;
-    background: var(--product-highlight-bg, #3B2115);
+    background: var(--product-highlight-bg, #0A2235);
     color: var(--product-highlight-color, #FFFFFF);
-    box-shadow: 0 3px 8px rgba(59, 33, 21, .16);
+    box-shadow: 0 3px 8px rgba(10, 34, 53, .16);
     font-size: 9px;
     font-weight: 700;
     letter-spacing: .02em;
@@ -145,7 +145,7 @@
     padding: 4px 1px;
     border: 0;
     border-radius: 0;
-    background: #A64F1C;
+    background: #B94B05;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -167,7 +167,7 @@
     position: absolute;
     top: 14px;
     left: 14px;
-    background-color: #3B2115;
+    background-color: #0A2235;
     /* Elegant deep wine/maroon */
     color: #FFFFFF;
     padding: 4px 10px;
@@ -188,8 +188,8 @@
     height: 32px;
     border: none;
     border-radius: 50%;
-    background: #FCF7F0;
-    color: #3B2115;
+    background: #F3F1EB;
+    color: #0A2235;
     /* Deep maroon */
     display: flex;
     justify-content: center;
@@ -206,7 +206,7 @@
     height:30px;
     border:none;
     border-radius:50%;
-    background: #FCF7F0;
+    background: #F3F1EB;
     color:#9e9e9e;
     cursor:pointer;
     transition:all .3s ease;
@@ -223,7 +223,7 @@
 }
 
 .favorite_btn.active{
-    color: #3B2115;
+    color: #0A2235;
 }
 
 .favorite_btn:hover {
@@ -237,7 +237,7 @@
     left: 50%;
     transform: translateX(-50%);
     width: 66%;
-    background-color: #3B2115;
+    background-color: #0A2235;
     color: #FFFFFF;
     border: none;
     padding: 6px 0;
@@ -276,7 +276,7 @@
     font-size: 0.65rem;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: #3B2115;
+    color: #0A2235;
 
     font-weight: 700;
     margin-bottom: 5px;
@@ -323,7 +323,7 @@
 .product-footer .price {
     font-family: Inter, Arial, Helvetica, sans-serif;
     font-weight: 600;
-    color: #7B3515;
+    color: #A94204;
 }
 
 
@@ -335,14 +335,14 @@
 }
 
 .star-icon {
-    color: #3B2115;
+    color: #0A2235;
     font-size: 0.8rem;
 }
 
 .rating-val {
     font-family: Inter, Arial, Helvetica, sans-serif;
     font-size: 0.75rem;
-    color: #3B2115;
+    color: #0A2235;
     font-weight: 600;
 }
 
@@ -376,13 +376,13 @@
     font-weight: 600;
     cursor: pointer;
     background: #F5EEE6;
-    color: #3B2115;
+    color: #0A2235;
     border-radius: 4px;
     transition: all 0.2s ease;
 }
 
 .page-num.active {
-    background: #3B2115;
+    background: #0A2235;
     color: #FFFFFF;
 }
 
@@ -394,7 +394,7 @@
     position: absolute;
     top: 12px;
     left: 12px;
-    background: #3B2115;
+    background: #0A2235;
     color: #FFFFFF;
     padding: 6px 12px;
     border-radius: 20px;
@@ -434,7 +434,7 @@
 
 .new-price {
     font-family: Inter, Arial, Helvetica, sans-serif;
-    color: #3B2115;
+    color: #0A2235;
     font-size: 17px;
     font-weight: 600;
     line-height: 1.2;
@@ -442,8 +442,8 @@
 
 /* --- Skeleton Loading --- */
 .skeleton {
-    background: #E8DCCF;
-    background: linear-gradient(90deg, #F2EEE8 25%, #E8DCCF 50%, #F2EEE8 75%);
+    background: #D0CCC3;
+    background: linear-gradient(90deg, #F2EEE8 25%, #D0CCC3 50%, #F2EEE8 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
     border-radius: 4px;
@@ -558,7 +558,7 @@
     }
 
     .offer-badge {
-        background: #3B2115;
+        background: #0A2235;
         color: #FFFFFF;
         padding: 6px 12px;
         border-radius: 20px;
@@ -584,7 +584,7 @@
         left: 50%;
         transform: translateX(-50%);
         width: 66%;
-        background-color: #3B2115;
+        background-color: #0A2235;
         color: #FFFFFF;
         border: none;
         padding: 5px 0;

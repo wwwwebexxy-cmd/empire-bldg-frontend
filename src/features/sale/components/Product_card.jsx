@@ -6,13 +6,14 @@ import { Wishlist_post, Wishlist_delete } from "../../wishlist/api/Wishlisht_Api
 import WishlistQuery from "../../wishlist/queries/WishlistQuery";
 import { getImageUrl } from "../../../utils/imageUrl";
 import showToast from "../../../utils/toast";
-import defaultImage from "../../../assets/easytime/fabric-board.webp";
+import defaultImage from "../../../assets/image_not_available.png";
 import { hasAuthSession } from "../../auth/authUtils";
 import DirhamAmount from "../../../components/DirhamAmount";
 import ProductHighlightRail from "../../home/components/ProductHighlightRail";
 import { getProductDetailsPath } from "../../../utils/productUrl";
 
 const hasValue = (value) => value !== null && value !== undefined && value !== "";
+const priceOrNull = (value) => hasValue(value) && Number.isFinite(Number(value)) && Number(value) > 0 ? value : null;
 
 function getFirstVariant(product) {
     return product?.variants?.[0] || null;
@@ -64,21 +65,20 @@ function getAvailability(product, variant, unit) {
 }
 
 function getPricing(product, variant, unit) {
-    const selectedPrice = unit?.price ?? variant?.price;
-    const selectedDiscountedPrice = unit?.discounted_price ?? variant?.discounted_price;
+    const selectedPrice = priceOrNull(unit?.price ?? variant?.price);
+    const selectedDiscountedPrice = priceOrNull(unit?.discounted_price ?? variant?.discounted_price);
     const hasVariantSelection = Boolean(variant);
     const hasOffer = hasVariantSelection
         ? variant?.has_offer === true || unit?.has_offer === true
         : product?.has_offer === true
             || (hasValue(product?.discount_percentage) && Number(product.discount_percentage) > 0);
     const originalPrice = selectedPrice
-        ?? (hasVariantSelection ? null : product?.original_price ?? product?.starting_price);
+        ?? (hasVariantSelection ? null : priceOrNull(product?.original_price) ?? priceOrNull(product?.starting_price));
     const discountedPrice = selectedDiscountedPrice
-        ?? (hasVariantSelection ? null : product?.discounted_price);
+        ?? (hasVariantSelection ? null : priceOrNull(product?.discounted_price));
     const currentPrice = discountedPrice
         ?? selectedPrice
-        ?? product?.current_price
-        ?? product?.starting_price;
+        ?? (hasVariantSelection ? null : priceOrNull(product?.current_price) ?? priceOrNull(product?.starting_price));
     const discountType = String(
         unit?.offer_discount_type
         ?? variant?.offer_discount_type
@@ -240,7 +240,7 @@ function Product_card({ products = [], isLoading, error, page = 1, pageSize = 14
                                 <span className="old-price"><DirhamAmount value={originalPrice} fallback="Price unavailable" /></span>
                             ) : null}
                             <span className={showOriginalPrice ? "new-price" : "price"}>
-                                <DirhamAmount value={displayPrice} fallback="Price unavailable" />
+                                <DirhamAmount value={displayPrice} fallback="Price on request" />
                             </span>
                         </div>
                     </div>

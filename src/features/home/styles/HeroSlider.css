@@ -13,7 +13,7 @@
   position: relative;
   width: 100%;
   height: 100vh;
-  background-color: #3B2115;
+  background-color: #0A2235;
   color: #FFFFFF;
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(to right, #3B2115 15%, transparent 70%);
+  background: linear-gradient(to right, #0A2235 15%, transparent 70%);
 }
 
 /* Elegant Text Overlay (Using your old styles) */
@@ -91,7 +91,7 @@
 
 .text-outlined {
   color: transparent;
-  -webkit-text-stroke: 1px #FCF7F0;
+  -webkit-text-stroke: 1px #F3F1EB;
 }
 
 .hero-description {
@@ -199,7 +199,7 @@
     left: 0;
   }
 
-  /* Remove the #3B2115 gradient side shade and use a standard dimming dark tint instead */
+  /* Remove the #0A2235 gradient side shade and use a standard dimming dark tint instead */
   .hero-overlay {
     background: rgba(0, 0, 0, 0.65);
     /* Keeps text readable over full-width image */

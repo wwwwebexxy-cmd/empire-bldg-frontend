@@ -6,11 +6,11 @@
 }
 
 .admin-logout-button:focus-visible {
-    outline: 3px solid rgba(166, 79, 28, .25);
+    outline: 3px solid rgba(185, 75, 5, .25);
     outline-offset: 2px;
 }
 
 .logout:hover {
-    color: var(--admin-brand-dark, #A64F1C);
-    background: #fff4e6;
+    color: var(--admin-brand-dark, #B94B05);
+    background: #E5E1D9;
 }

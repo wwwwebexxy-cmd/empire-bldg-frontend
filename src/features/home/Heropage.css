@@ -344,8 +344,8 @@
 }
 
 .shop-btn-premium:hover {
-    background: #A64F1C;
-    border-color: #A64F1C;
+    background: #B94B05;
+    border-color: #B94B05;
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
@@ -653,8 +653,8 @@
 .hero-page-wrapper .shop-btn-premium:hover,
 .hero-page-wrapper .shop-btn-premium:focus-visible,
 .hero-page-wrapper .shop-btn-premium:active {
-    background: #A64F1C;
-    border-color: #A64F1C;
+    background: #B94B05;
+    border-color: #B94B05;
     color: #fff;
     box-shadow: none;
     transform: none;

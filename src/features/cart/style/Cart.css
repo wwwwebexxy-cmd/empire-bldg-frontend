@@ -70,7 +70,7 @@
 }
 
 .product-details p {
-    color: #3B2115;
+    color: #0A2235;
     font-size: 14px;
 }
 
@@ -88,8 +88,8 @@
     height: 32px;
     border: none;
     border-radius: 6px;
-    background: #F3E7D8;
-    color: #A64F1C;
+    background: #E5E1D9;
+    color: #B94B05;
     font-size: 20px;
     cursor: pointer;
     display: flex;
@@ -109,7 +109,7 @@
 .cart_remove-btn {
     border: none;
     background: none;
-    color: #A64F1C;
+    color: #B94B05;
     cursor: pointer;
     font-size: 14px;
 }
@@ -162,7 +162,7 @@
     flex: 1;
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #E8DCCF;
+    border: 1px solid #D0CCC3;
     margin: 0;
     font-size: 15px;
 }
@@ -171,14 +171,14 @@
     width: 120px;
     border: none;
     border-radius: 8px;
-    background: #A64F1C;
+    background: #B94B05;
     color: #FFFFFF;
     cursor: pointer;
     transition: .3s;
 }
 
 .coupon button:hover {
-    background: #7B3515;
+    background: #A94204;
 }
 
 .coupon-inactive-warning {
@@ -202,7 +202,7 @@
 }
 
 .price-row {
-    color: #3B2115;
+    color: #0A2235;
     font-size: 15px;
 }
 
@@ -212,7 +212,7 @@
     border-top: 1px solid #EEE2D5;
     font-size: 28px;
     font-weight: bold;
-    color: #A64F1C;
+    color: #B94B05;
     font-family: Georgia, serif;
 }
 
@@ -224,7 +224,7 @@
     padding: 16px;
     border: none;
     border-radius: 8px;
-    background: #A64F1C;
+    background: #B94B05;
     color: #FFFFFF;
     font-size: 16px;
     cursor: pointer;
@@ -232,7 +232,7 @@
 }
 
 .continue-btn:hover {
-    background: #7B3515;
+    background: #A94204;
 }
 
 /* TABLET */

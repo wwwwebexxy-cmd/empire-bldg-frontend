@@ -143,9 +143,11 @@ function Login() {
 
                     <div className="auth-header">
 
+                        <img className="auth-brand-logo" src="/ebm-logo.png" alt="Empire Building Material logo" />
+
                         <h1>Welcome Back</h1>
 
-                        <p>Sign in to your Easy Time account and continue exploring our collections.</p>
+                        <p>Sign in to your Empire Building Material account and continue exploring our products.</p>
 
                         {errorMessage && <p className="admin-login-error" role="alert">{errorMessage}</p>}
 

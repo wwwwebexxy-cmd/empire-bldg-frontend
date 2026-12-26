@@ -53,6 +53,8 @@ function ForgotPassword() {
 
                 <div className="auth-header">
 
+                    <img className="auth-brand-logo" src="/ebm-logo.png" alt="Empire Building Material logo" />
+
                     <h1>Forgot Password?</h1>
 
                     <p>

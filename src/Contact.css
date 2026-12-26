@@ -119,7 +119,7 @@
 .contact-form .input-group textarea { min-height: 112px; padding: 11px; resize: vertical; }
 .contact-form .input-group input:focus,
 .contact-form .input-group select:focus,
-.contact-form .input-group textarea:focus { border-color: var(--easy-time-copper); outline: 2px solid rgba(166, 79, 28, .14); }
+.contact-form .input-group textarea:focus { border-color: var(--easy-time-copper); outline: 2px solid rgba(185, 75, 5, .14); }
 .contact-form .input-group textarea::placeholder { color: var(--easy-time-muted); }
 .easytime-message-field { grid-column: 1 / -1; }
 

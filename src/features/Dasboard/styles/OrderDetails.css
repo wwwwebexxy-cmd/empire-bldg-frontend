@@ -7,7 +7,7 @@
 body{
     background:#fdf8fa;
     font-family:"Poppins",sans-serif;
-    color:#3B2115;
+    color:#0A2235;
 }
 
 .admin-order-page{
@@ -23,7 +23,7 @@ body{
     align-items:center;
     font-size:24px;
     font-weight:600;
-    color:#7B3515;
+    color:#A94204;
 }
 
 .admin-order-header{
@@ -32,21 +32,21 @@ body{
     align-items:center;
     margin-bottom:35px;
     padding:28px 35px;
-    background:linear-gradient(135deg,#FCF7F0,#fff7f9);
+    background:linear-gradient(135deg,#F3F1EB,#fff7f9);
     border-radius:18px;
-    border:1px solid #f2d9e1;
-    box-shadow:0 8px 25px rgba(139,30,63,.12);
+    border:1px solid #D0CCC3;
+    box-shadow:0 8px 25px rgba(10,34,53,.12);
 }
 
 .admin-order-header h2{
     font-size:34px;
     font-weight:700;
-    color:#7B3515;
+    color:#A94204;
 }
 
 .admin-order-header p{
     margin-top:8px;
-    color: #A28B79;
+    color: #526373;
     font-size:15px;
 }
 
@@ -59,8 +59,8 @@ body{
     padding:12px 22px;
     border:none;
     border-radius:10px;
-    background:#efe7ea;
-    color:#7B3515;
+    background:#E5E1D9;
+    color:#A94204;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
@@ -68,14 +68,14 @@ body{
 }
 
 .admin-back-btn:hover{
-    background:#e7d6dc;
+    background:#D0CCC3;
 }
 
 .admin-print-btn{
     padding:13px 28px;
     border:none;
     border-radius:10px;
-    background:linear-gradient(135deg,#d84c72,#7B3515);
+    background:linear-gradient(135deg,#B94B05,#A94204);
     color: #FFFFFF;
     font-weight:600;
     cursor:pointer;
@@ -84,7 +84,7 @@ body{
 
 .admin-print-btn:hover{
     transform:translateY(-2px);
-    box-shadow:0 10px 20px rgba(139,30,63,.25);
+    box-shadow:0 10px 20px rgba(10,34,53,.25);
 }
 
 .admin-order-grid{
@@ -94,21 +94,21 @@ body{
     margin-bottom:30px;
 }
 .admin-order-card{
-    background: #FCF7F0;
-    border:1px solid #f1d7df;
+    background: #F3F1EB;
+    border:1px solid #D0CCC3;
     border-radius:18px;
     padding:28px;
-    box-shadow:0 10px 25px rgba(139,30,63,.08);
+    box-shadow:0 10px 25px rgba(10,34,53,.08);
     transition:.35s;
 }
 
 .admin-order-card:hover{
     transform:translateY(-4px);
-    box-shadow:0 18px 35px rgba(139,30,63,.15);
+    box-shadow:0 18px 35px rgba(10,34,53,.15);
 }
 
 .admin-order-card h3{
-    color:#7B3515;
+    color:#A94204;
     font-size:22px;
     font-weight:700;
     margin-bottom:22px;
@@ -122,7 +122,7 @@ body{
     align-items:center;
     gap:20px;
     padding:14px 0;
-    border-bottom:1px dashed #f2d9e1;
+    border-bottom:1px dashed #D0CCC3;
 }
 
 .admin-detail-row:last-child{
@@ -130,13 +130,13 @@ body{
 }
 
 .admin-detail-row span{
-    color: #A28B79;
+    color: #526373;
     font-size:15px;
     font-weight:500;
 }
 
 .admin-detail-row strong{
-    color:#7B3515;
+    color:#A94204;
     font-size:15px;
     font-weight:600;
     text-align:right;
@@ -144,7 +144,7 @@ body{
 }
 
 .admin-order-card p{
-    color:#3B2115;
+    color:#0A2235;
     line-height:1.8;
     font-size:15px;
     margin-bottom:8px;
@@ -160,7 +160,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #FCF7F0,
+        #F3F1EB,
         #fff8fa
     );
 
@@ -172,7 +172,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #FCF7F0,
+        #F3F1EB,
         #fff6f8
     );
 
@@ -184,7 +184,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #FCF7F0,
+        #F3F1EB,
         #fff5f7
     );
 
@@ -192,13 +192,13 @@ body{
 
 .admin-order-card strong{
 
-    color:#7B3515;
+    color:#A94204;
 
 }
 
 .admin-order-card span{
 
-    color:#3B2115;
+    color:#0A2235;
 
 }
 .admin-order-table{
@@ -211,14 +211,14 @@ body{
     width:100%;
     border-collapse:collapse;
     min-width:850px;
-    background: #FCF7F0;
+    background: #F3F1EB;
 }
 
 .admin-order-table thead{
     background:linear-gradient(
         135deg,
-        #7B3515,
-        #B32E58
+        #A94204,
+        #A94204
     );
 }
 
@@ -233,8 +233,8 @@ body{
 
 .admin-order-table td{
     padding:18px 15px;
-    border-bottom:1px solid #f4dce4;
-    color:#3B2115;
+    border-bottom:1px solid #E5E1D9;
+    color:#0A2235;
     font-size:15px;
     vertical-align:middle;
 }
@@ -252,8 +252,8 @@ body{
     height:70px;
     object-fit:cover;
     border-radius:12px;
-    border:2px solid #f2d9e1;
-    background: #FCF7F0;
+    border:2px solid #D0CCC3;
+    background: #F3F1EB;
     padding:4px;
 }
 
@@ -269,7 +269,7 @@ body{
 }
 
 .admin-order-bottom h3{
-    color:#7B3515;
+    color:#A94204;
 }
 
 .admin-order-card select{
@@ -281,14 +281,14 @@ body{
     font-size:15px;
     margin-top:15px;
     margin-bottom:20px;
-    background: #FCF7F0;
-    color:#3B2115;
+    background: #F3F1EB;
+    color:#0A2235;
     transition:.3s;
 }
 
 .admin-order-card select:focus{
-    border-color:#7B3515;
-    box-shadow:0 0 0 4px rgba(139,30,63,.10);
+    border-color:#A94204;
+    box-shadow:0 0 0 4px rgba(10,34,53,.10);
 }
 
 .admin-update-btn{
@@ -302,15 +302,15 @@ body{
     color: #FFFFFF;
     background:linear-gradient(
         135deg,
-        #D84C72,
-        #7B3515
+        #B94B05,
+        #A94204
     );
     transition:.35s;
 }
 
 .admin-update-btn:hover{
     transform:translateY(-2px);
-    box-shadow:0 12px 25px rgba(139,30,63,.25);
+    box-shadow:0 12px 25px rgba(10,34,53,.25);
 }
 
 .admin-update-btn:active{
@@ -326,7 +326,7 @@ body{
 }
 
 .admin-order-bottom .admin-detail-row:last-child strong{
-    color:#7B3515;
+    color:#A94204;
     font-size:18px;
     font-weight:700;
 }
@@ -439,7 +439,7 @@ body{
 
     body{
 
-        background: #FCF7F0 !important;
+        background: #F3F1EB !important;
 
     }
 
@@ -459,7 +459,7 @@ body{
 
     .admin-order-header{
 
-        background: #FCF7F0;
+        background: #F3F1EB;
         border:none;
         box-shadow:none;
         padding:0 0 20px;
@@ -469,14 +469,14 @@ body{
 
     .admin-order-header h2{
 
-        color:#3B2115;
+        color:#0A2235;
         font-size:30px;
 
     }
 
     .admin-order-header p{
 
-        color:#3B2115;
+        color:#0A2235;
 
     }
 
@@ -491,7 +491,7 @@ body{
 
         border:1px solid #ccc;
         box-shadow:none;
-        background: #FCF7F0;
+        background: #F3F1EB;
         border-radius:8px;
         page-break-inside:avoid;
 
@@ -505,7 +505,7 @@ body{
 
     .admin-order-card h3{
 
-        color:#3B2115;
+        color:#0A2235;
         border-bottom:1px solid #ccc;
 
     }
@@ -518,7 +518,7 @@ body{
 
     .admin-detail-row strong{
 
-        color:#3B2115;
+        color:#0A2235;
 
     }
 
@@ -543,7 +543,7 @@ body{
 
     .admin-order-table th{
 
-        color:#3B2115;
+        color:#0A2235;
         border:1px solid #999;
         background:#eee !important;
 
@@ -588,13 +588,13 @@ body{
     .invoice-footer h3{
 
         font-size:22px;
-        color:#3B2115;
+        color:#0A2235;
 
     }
 
     .invoice-footer p{
 
-        color:#3B2115;
+        color:#0A2235;
         margin-top:10px;
 
     }

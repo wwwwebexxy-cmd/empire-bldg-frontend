@@ -1,6 +1,5 @@
 import { useNavigate } from "react-router-dom";
 import { getImageUrl } from "../../../utils/imageUrl";
-import defaultImage from "../../../assets/image_not_available.png";
 
 function HomepageBrandSection({ brands }) {
     const navigate = useNavigate();
@@ -14,9 +13,9 @@ function HomepageBrandSection({ brands }) {
         <section className="brand-showcase easytime-section" aria-labelledby="homepage-shop-by-brand">
             <header className="brand-showcase-header">
                 <div>
-                    <p className="brand-showcase-eyebrow">DISCOVER YOUR NEXT FAVOURITE</p>
-                    <h2 id="homepage-shop-by-brand">Shop by brand</h2>
-                    <p className="brand-showcase-copy">Explore hand-picked collections from the brands you love.</p>
+                    <p className="brand-showcase-eyebrow">BRANDS IN OUR CATALOGUE</p>
+                    <h2 id="homepage-shop-by-brand">Our product brands</h2>
+                    <p className="brand-showcase-copy">Browse active product brands managed in the EBM dashboard.</p>
                 </div>
                 <p className="brand-showcase-count"><strong>{visibleBrands.length}</strong> {visibleBrands.length === 1 ? "brand collection" : "brand collections"}</p>
             </header>
@@ -35,7 +34,7 @@ function HomepageBrandSection({ brands }) {
                     >
                         <div className="brand-showcase-visual">
                             <span className="brand-showcase-orb" aria-hidden="true" />
-                            <img src={getImageUrl(brand.logo) || defaultImage} alt="" />
+                            {brand.logo ? <img src={getImageUrl(brand.logo)} alt="" /> : <span className="brand-showcase-wordmark">{brandName}</span>}
                             <span className="brand-showcase-product-count">{productCount ? `${productCount} ${productCount === 1 ? "product" : "products"}` : "Explore collection"}</span>
                         </div>
                         <div className="brand-showcase-card-content">

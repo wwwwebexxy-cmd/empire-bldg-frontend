@@ -6,8 +6,7 @@ import { getImageUrl } from "../../../utils/imageUrl";
 import { getProductDetailsPath } from "../../../utils/productUrl";
 import { getHomepageProductPricing } from "../utils/productPricing";
 
-const MAX_PRODUCTS_PER_SECTION = 16;
-const MAX_TRENDING_PRODUCTS = 30;
+const MAX_PRODUCTS_PER_SECTION = 10;
 
 function getSectionProducts(section) {
     if (Array.isArray(section)) return section;
@@ -29,7 +28,7 @@ function uniqueProducts(products) {
 function HomepageProductSection({ id, title, eyebrow, subtitle, section, viewAllTo = "/shop", showNewBadge = false, tone = "default" }) {
     const allProducts = uniqueProducts(getSectionProducts(section));
     const isTrending = tone === "trending";
-    const products = allProducts.slice(0, isTrending ? MAX_TRENDING_PRODUCTS : MAX_PRODUCTS_PER_SECTION);
+    const products = allProducts.slice(0, MAX_PRODUCTS_PER_SECTION);
     const railRef = useRef(null);
     const directionRef = useRef(1);
 
@@ -75,7 +74,11 @@ function HomepageProductSection({ id, title, eyebrow, subtitle, section, viewAll
             </header>
             <div className={`easytime-category-grid ${isTrending ? "easytime-trending-rail" : ""}`} ref={railRef} role={isTrending ? "region" : undefined} aria-label={isTrending ? "Trending Now products" : undefined} tabIndex={isTrending ? 0 : undefined}>
                 {products.map((product, index) => {
-                    const image = product.product_image || product.image;
+                    const variantImages = (product.variants || []).flatMap((variant) => variant.images || []);
+                    const image = product.product_image
+                        || product.image
+                        || variantImages.find((item) => item.is_primary)?.image
+                        || variantImages[0]?.image;
                     const { currentPrice, originalPrice, hasOffer } = getHomepageProductPricing(product);
                     return (
                         <Link className={`easytime-category-card easytime-product-card ${image ? "has-image" : "has-pattern"}`} to={getProductDetailsPath(product)} key={product.id}>

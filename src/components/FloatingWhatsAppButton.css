@@ -23,9 +23,9 @@
     padding: 8px 11px;
     border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 7px;
-    background: #3B2115;
-    box-shadow: 0 5px 16px rgba(59, 33, 21, .18);
-    color: #fffaf4;
+    background: #0A2235;
+    box-shadow: 0 5px 16px rgba(10, 34, 53, .18);
+    color: #F3F1EB;
     font-size: 12px;
     font-weight: 700;
     line-height: 1;
@@ -52,7 +52,7 @@
 }
 
 .floating-whatsapp-button:focus-visible {
-    outline: 3px solid #3B2115;
+    outline: 3px solid #0A2235;
     outline-offset: 4px;
 }
 

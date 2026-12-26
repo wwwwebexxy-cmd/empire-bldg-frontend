@@ -41,7 +41,7 @@ export default function ProductHighlightRail({ highlights = [], placement = "rai
     if (!current) return null;
 
     const Icon = ICONS[current.icon_key] || FiTag;
-    const backgroundColor = "#3B2115";
+    const backgroundColor = "#0A2235";
     const textColor = "#FFFFFF";
     const label = current.text;
 

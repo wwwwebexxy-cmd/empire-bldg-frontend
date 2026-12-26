@@ -1,13 +1,11 @@
 import "./../Footer.css";
-import navbarLogo from "../assets/easytime/easy-time-wordmark-transparent.png";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
-import { SHOP_CATEGORIES, getShopCategoryHref } from "../config/easyTime";
 import ShopBy_categoryQuery from "../features/shop_by_category/queries/ShopBy_categoryQuery";
 
 function Footer() {
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Easy Time Curtains & Blinds, I would like to know more.")}`;
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Empire Building Material, I would like to know more.")}`;
     const { data: rawCategories } = ShopBy_categoryQuery();
     const categories = Array.isArray(rawCategories) ? rawCategories : [];
 
@@ -15,8 +13,8 @@ function Footer() {
         <footer className="footer easytime-footer">
             <div className="footer-container">
                 <div className="footer-column brand easytime-footer-brand">
-                    <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={navbarLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
-                    <p>Made to measure. Made for your home.</p>
+                    <Link to="/" aria-label="Home" className="easytime-footer-logo-link"><img src="/ebm-logo.png" alt="Empire Building Material logo" className="footer-logo" /></Link>
+                    <p>Quality sanitaryware, electrical products and coating solutions.</p>
                     <div className="easytime-footer-socials">
                         <a className="easytime-social-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
                         <a className="easytime-social-facebook" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
@@ -29,14 +27,14 @@ function Footer() {
                         <li><Link to="/">Home</Link></li>
                         <li><Link to="/shop">Shop all</Link></li>
                         <li><Link to="/shop?sort=new">New arrivals</Link></li>
-                        <li><Link to="/about">About Easy Time</Link></li>
+                        <li><Link to="/about">About EBM</Link></li>
                         <li><Link to="/#contact">Contact</Link></li>
                     </ul>
                 </div>
 
                 <div className="footer-column">
                     <h3>Collections</h3>
-                    <ul>{SHOP_CATEGORIES.map((category) => <li key={category.slug}><Link to={getShopCategoryHref(category, categories)}>{category.name}</Link></li>)}</ul>
+                    <ul>{categories.filter((category) => category?.id && category?.name && category.is_active !== false).map((category) => <li key={category.id}><Link to={`/shop?category=${encodeURIComponent(category.id)}`}>{category.name}</Link></li>)}</ul>
                 </div>
 
                 <div className="footer-column contact easytime-footer-contact">
@@ -49,7 +47,7 @@ function Footer() {
                     </ul>
                 </div>
             </div>
-            <div className="copyright">© {new Date().getFullYear()} Easy Time Curtains &amp; Blinds. All rights reserved.</div>
+            <div className="copyright">© {new Date().getFullYear()} Empire Building Material. All rights reserved.</div>
         </footer>
     );
 }
